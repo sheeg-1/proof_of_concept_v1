@@ -3,6 +3,7 @@ import sqlite3
 from flask import Flask, render_template, request, redirect, session
 from database import save_response
 from grading import grading
+from test_llm import generate_maturity_explanation
 
 app = Flask(__name__)
 
@@ -33,8 +34,14 @@ def complete():
     session["answer3"] = request.form.get("rating")
     final_grade = grading()
     save_response(session["answer1"], session["answer2"], session["answer3"], final_grade)
+    explanation = generate_maturity_explanation (final_grade)
+    return render_template(
+    "results.html",
+    final_grade=final_grade,
+    explanation=explanation
+)
 
-    return f"Survey complete! Your final grade is {final_grade}"
+
 
 
 
